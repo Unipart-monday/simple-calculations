@@ -1,0 +1,282 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Monday.com Calculation App&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Use a simple CDN to load the Monday SDK --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.jsdelivr.net/npm/monday-sdk-js@latest/dist/monday-sdk.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Use a simple CDN to load Tailwind CSS for styling --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #f3f4f6;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow: hidden; /* Prevents scrollbars on the main body */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="bg-gray-100 flex items-center justify-center min-h-screen p-4"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Main view to display the result --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="main-view" class="bg-white rounded-xl shadow-lg p-6 w-full max-w-sm text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1 class="text-3xl font-bold text-gray-800 mb-4"&gt;Calculated Value&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="text-sm text-gray-500 mb-6"&gt;This app calculates a value from two columns on your board.&lt;/p&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Container to display the final number --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="result-display" class="bg-indigo-500 text-white text-5xl font-extrabold rounded-lg py-10 shadow-inner"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>- -</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Information and loading messages --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="mt-4 text-gray-600"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p id="status-message" class="text-sm italic"&gt;Waiting for data...&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p id="column-info" class="text-xs mt-2 text-gray-400"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Settings view to configure the app --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="settings-view" class="bg-white rounded-xl shadow-lg p-6 w-full max-w-sm" style="display: none;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1 class="text-2xl font-bold text-gray-800 mb-4 text-center"&gt;App Settings&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="text-sm text-gray-500 mb-6 text-center"&gt;Please select the two number columns and the calculation you want to perform.&lt;/p&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label for="column-one-select" class="block text-gray-700 text-sm font-bold mb-2"&gt;Column One&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;select id="column-one-select" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring focus:ring-indigo-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;option value="" disabled selected&gt;Select a column&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label for="column-two-select" class="block text-gray-700 text-sm font-bold mb-2"&gt;Column Two&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;select id="column-two-select" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring focus:ring-indigo-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;option value="" disabled selected&gt;Select a column&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="mb-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label for="formula-select" class="block text-gray-700 text-sm font-bold mb-2"&gt;Formula&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;select id="formula-select" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring focus:ring-indigo-300"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;option value="sum"&gt;Sum (Col 1 + Col 2)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;option value="subtract"&gt;Subtract (Col 1 - Col 2)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;option value="divide"&gt;Divide (Col 1 / Col 2)&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="saveSettings()" class="bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-2 px-4 rounded-lg w-full transition duration-300 ease-in-out transform hover:scale-105"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Save Settings</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p id="settings-status" class="text-sm italic text-center mt-4 text-gray-500"&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Initialize the Monday SDK</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const monday = window.mondaySdk();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let boardId = null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// DOM elements</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const mainView = document.getElementById('main-view');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const settingsView = document.getElementById('settings-view');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const resultDisplay = document.getElementById('result-display');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const statusMessage = document.getElementById('status-message');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const columnInfo = document.getElementById('column-info');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const columnOneSelect = document.getElementById('column-one-select');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const columnTwoSelect = document.getElementById('column-two-select');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const formulaSelect = document.getElementById('formula-select');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const settingsStatus = document.getElementById('settings-status');</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// This function shows the specified view and hides the other.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function showView(view) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>mainView.style.display = view === 'main' ? 'block' : 'none';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>settingsView.style.display = view === 'settings' ? 'block' : 'none';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// This function fetches board columns and populates the settings dropdowns.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function renderSettings(currentSettings) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>settingsStatus.textContent = 'Loading columns...';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showView('settings');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const response = await monday.api(`query { boards(ids: ${boardId}) { columns { title id type } } }`);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const columns = response.data.boards[0].columns;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Filter for number columns or columns that could contain numbers (like Status or Text)</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const numberColumns = columns.filter(col =&gt; col.type === 'numbers' || col.type === 'text' || col.type === 'rating');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Clear existing options</p>
+<p class="p1"><span class="Apple-converted-space">                </span>columnOneSelect.innerHTML = '&lt;option value="" disabled selected&gt;Select a column&lt;/option&gt;';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>columnTwoSelect.innerHTML = '&lt;option value="" disabled selected&gt;Select a column&lt;/option&gt;';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>numberColumns.forEach(column =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const option1 = document.createElement('option');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>option1.value = column.id;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>option1.textContent = column.title;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>columnOneSelect.appendChild(option1);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const option2 = document.createElement('option');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>option2.value = column.id;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>option2.textContent = column.title;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>columnTwoSelect.appendChild(option2);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Set the current selections if they exist</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (currentSettings) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>columnOneSelect.value = currentSettings.columnOneId || '';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>columnTwoSelect.value = currentSettings.columnTwoId || '';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>formulaSelect.value = currentSettings.formula || 'sum'; // Default to sum if not set</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>settingsStatus.textContent = ''; // Clear status message on success</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>console.error("Error fetching columns:", e);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>settingsStatus.textContent = "Error loading columns. Please try again.";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// This function saves the selected columns and formula as app settings.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function saveSettings() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const columnOneId = columnOneSelect.value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const columnTwoId = columnTwoSelect.value;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const formula = formulaSelect.value;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!columnOneId || !columnTwoId) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>settingsStatus.textContent = 'Please select both columns.';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>monday.set('settings', {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>columnOneId,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>columnTwoId,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>formula</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>settingsStatus.textContent = 'Settings saved!';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showView('main');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, 1000); // Give a moment to show the success message before switching view</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// This function fetches the board data and performs the calculation.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>async function calculateAndDisplay(settings) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Check if settings exist, otherwise show settings view</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!settings || !settings.columnOneId || !settings.columnTwoId) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>statusMessage.textContent = 'App not configured.';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>columnInfo.textContent = 'Open settings to select columns.';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>resultDisplay.textContent = '...';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showView('main'); // Show the main view to display the message</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>statusMessage.textContent = "Fetching board data...";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>resultDisplay.textContent = '...';</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Get the items (rows) in the board</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const items = await monday.api(`query { boards(ids: ${boardId}) { items_page { items { column_values(ids: ["${settings.columnOneId}", "${settings.columnTwoId}"]) { id value } } } } }`);</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Extract the list of items</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const itemValues = items.data.boards[0].items_page.items;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>let calculatedValue = 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>let calculationSuccess = false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Loop through each item to get the column values</p>
+<p class="p1"><span class="Apple-converted-space">                </span>for (const item of itemValues) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const columnOneValue = item.column_values.find(col =&gt; col.id === settings.columnOneId);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const columnTwoValue = item.column_values.find(col =&gt; col.id === settings.columnTwoId);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Check if both columns have a value. The value is a JSON string.</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (columnOneValue &amp;&amp; columnOneValue.value &amp;&amp; columnTwoValue &amp;&amp; columnTwoValue.value) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>const value1 = parseFloat(JSON.parse(columnOneValue.value));</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>const value2 = parseFloat(JSON.parse(columnTwoValue.value));</p>
+<p class="p2"><span class="Apple-converted-space">                            </span></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>// Make sure the values are numbers before calculating</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>if (!isNaN(value1) &amp;&amp; !isNaN(value2)) {</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>switch (settings.formula) {</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>case 'sum':</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>calculatedValue += (value1 + value2);</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>break;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>case 'subtract':</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>calculatedValue += (value1 - value2);</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>break;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>case 'divide':</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>// Avoid division by zero</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>if (value2 !== 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>calculatedValue += (value1 / value2);</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>break;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>default:</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>calculatedValue += (value1 + value2); // Default to sum</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>calculationSuccess = true;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>console.error("Error parsing column values:", e);</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>// If parsing fails, skip this row and continue.</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Update the display with the calculated value</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (calculationSuccess) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>resultDisplay.textContent = calculatedValue.toFixed(2);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>statusMessage.textContent = "Calculation complete!";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>columnInfo.textContent = `Using formula: ${settings.formula}, on columns: ${settings.columnOneId} and ${settings.columnTwoId}`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>resultDisplay.textContent = 'N/A';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>statusMessage.textContent = "Could not find valid data to calculate.";</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>columnInfo.textContent = `Please check that columns "${settings.columnOneId}" and "${settings.columnTwoId}" exist and contain numbers.`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showView('main'); // Switch to main view after calculation</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>console.error("Monday.com API Error:", e);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>statusMessage.textContent = "Error fetching data.";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>resultDisplay.textContent = "Error";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>columnInfo.textContent = "Check the console for details.";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showView('main');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// This is the main listener for the app's lifecycle</p>
+<p class="p1"><span class="Apple-converted-space">        </span>monday.listen('context', (res) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>boardId = res.data.boardId;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const settings = res.data.settings;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// If the user has clicked on settings, show the settings view</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (res.data.type === 'settings') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>renderSettings(settings);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Otherwise, perform the calculation with the current settings</p>
+<p class="p1"><span class="Apple-converted-space">                </span>calculateAndDisplay(settings);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// The monday SDK provides event listeners for real-time updates.</p>
+<p class="p1"><span class="Apple-converted-space">        </span>monday.listen('events', (res) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const eventType = res.data.type;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (eventType === 'change_column_values') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>monday.get('settings').then(res =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>calculateAndDisplay(res.data);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
